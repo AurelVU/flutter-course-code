@@ -1,0 +1,16 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # The demos print to stdout deliberately.
+    avoid_print: false
+    # Each demo is a script — relaxed library-level docs.
+    public_member_api_docs: false
+    # Demos build literals from local variables — `const` is not always
+    # appropriate and the rule produces noise on teaching code.
+    prefer_const_constructors: false
+    prefer_const_declarations: false
+    # Type annotations on local variables make the topic clearer in demos.
+    omit_local_variable_types: false
+    # Some demos catch `Error` subclasses to show what NOT to do.
+    avoid_catching_errors: false

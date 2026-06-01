@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dart-project:
+    name: dart analyze — ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - m01_setup/dart_playground
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: dart pub get
+        working-directory: ${{ matrix.project }}
+        run: dart pub get
+      - name: dart analyze
+        working-directory: ${{ matrix.project }}
+        run: dart analyze
+
+  flutter-project:
+    name: flutter analyze — ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - m01_setup/hello_world
+          - m02_widgets/widgets_demo
+          - m03_navigation/nav_forms_demo
+          - m04_provider/tmdb_provider
+          - m05_bloc_clean/tmdb_bloc_clean
+          - m06_prod/tmdb_prod
+          - m08_capstone/starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: flutter --version
+        run: flutter --version
+      - name: flutter pub get
+        working-directory: ${{ matrix.project }}
+        run: flutter pub get
+      - name: flutter analyze
+        working-directory: ${{ matrix.project }}
+        run: flutter analyze
+      - name: flutter test
+        working-directory: ${{ matrix.project }}
+        run: flutter test

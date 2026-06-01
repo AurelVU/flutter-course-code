@@ -1,0 +1,6 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # The teaching-grade demos do not ship with package-style doc comments.
+    public_member_api_docs: false
