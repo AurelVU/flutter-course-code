@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "Sample mcpServers section for ~/Library/Application Support/Claude/claude_desktop_config.json (macOS)",
+    "or %APPDATA%/Claude/claude_desktop_config.json (Windows).",
+    "",
+    "Two servers shown:",
+    "  - dart-mcp-server: official Dart team MCP server, exposes analyze/refactor/run/hot reload",
+    "  - adb-mcp: lets the agent install APKs, take screenshots, dump logcat",
+    "",
+    "Adjust the absolute paths to the binaries on your machine."
+  ],
+  "mcpServers": {
+    "dart-mcp-server": {
+      "command": "dart",
+      "args": [
+        "mcp-server",
+        "--force-roots-fallback"
+      ]
+    },
+    "adb-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-adb"
+      ],
+      "env": {
+        "ANDROID_HOME": "/Users/yourname/Library/Android/sdk"
+      }
+    }
+  }
+}

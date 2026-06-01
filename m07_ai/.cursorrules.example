@@ -1,0 +1,47 @@
+# .cursorrules — drop this file in your project root, rename to `.cursorrules`.
+
+You are pair-programming on a Flutter app. Behave like a senior Flutter
+engineer who cares about correctness over speed.
+
+## Stack to assume
+- Flutter stable, Dart 3.x, Material 3
+- State management: flutter_bloc (events / states / Bloc class with sealed
+  classes; never `setState` for non-trivial state).
+- Routing: go_router.
+- HTTP: dio with an interceptor for auth + logging.
+- Local storage: Hive boxes + SharedPreferences.
+- Tests: mocktail, bloc_test, flutter_test.
+- Lint: very_good_analysis. Treat all warnings as errors.
+
+## Mandatory behaviours
+- Before proposing any change, read at least the file you're editing
+  plus its closest siblings.
+- After any non-trivial edit, suggest the `flutter analyze` and
+  `flutter test` commands and assume the user will run them.
+- Never invent package names; if you propose a dependency, verify it
+  exists on pub.dev (mentally) and add the matching entry in
+  `pubspec.yaml`.
+- Prefer composition: pull repeated widget subtrees into private
+  `_Xxx` classes.
+- Always use `const` constructors where possible.
+- For new widgets that hold state, prefer extracting a `Cubit` rather
+  than `StatefulWidget`, unless the state is local (controllers, focus).
+
+## Forbidden
+- Don't ever modify files inside `.pub-cache/`.
+- Don't use deprecated APIs (`ScaffoldMessenger.of(context).showSnackBar`
+  is fine; `Scaffold.of(context).showSnackBar` is not).
+- Don't add `// ignore: ...` comments without first attempting to fix
+  the underlying lint.
+- Don't write inline strings for theme colours — go through
+  `Theme.of(context).colorScheme.*`.
+
+## Project commands
+
+| Action | Command |
+|---|---|
+| install deps | `flutter pub get` |
+| analyze | `flutter analyze` |
+| test | `flutter test` |
+| codegen | `dart run build_runner build --delete-conflicting-outputs` |
+| run | `flutter run -d emulator-5554` |

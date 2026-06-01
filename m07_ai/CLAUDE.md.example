@@ -1,0 +1,72 @@
+# CLAUDE.md — project memory for Claude Code
+
+Place this file (renamed to **`CLAUDE.md`**) in the **project root** of
+any Flutter project where you want Claude Code to act as a teammate.
+This file is read on every session start and serves as project memory.
+
+## Project description
+
+Short, factual:
+
+> This is `<repo-name>`, a Flutter app for `<one sentence>`. Target
+> platforms: Android (release), iOS (debug only). Min SDK / Flutter
+> stable as of `<date>`.
+
+## Stack
+
+- Flutter `<stable channel>`, Dart 3.x
+- State management: `flutter_bloc` (or `Provider`)
+- Navigation: `go_router`
+- HTTP: `dio` with a `LogInterceptor`
+- Local storage: `Hive` for favourites, `SharedPreferences` for settings
+- Tests: `mocktail`, `bloc_test`
+
+## Project structure
+
+```
+lib/
+├── domain/      — entities, sealed Failures, abstract repositories
+├── data/        — DTOs, mappers, data sources, repository impls
+├── di/          — get_it wiring
+└── presentation/
+    ├── <feature>/<feature>_bloc.dart
+    ├── <feature>/<feature>_event.dart
+    ├── <feature>/<feature>_state.dart
+    └── <feature>/<feature>_screen.dart
+```
+
+## House rules
+
+- Always run `flutter analyze` after edits — must be clean.
+- Use `very_good_analysis` lint config.
+- Prefer `const` constructors everywhere it's allowed.
+- Prefer composition over giant build methods — extract a private widget
+  as soon as a build method goes past 30 lines.
+- Tests live under `test/` mirroring `lib/`.
+- Never commit `.env` files.
+- Never push to `main` directly; use feature branches.
+
+## Commands
+
+- Format: `dart format .`
+- Lint: `flutter analyze`
+- Tests: `flutter test`
+- Generate code: `dart run build_runner build --delete-conflicting-outputs`
+- Run: `flutter run -d emulator-5554`
+
+## Common workflows
+
+### Add a new feature
+
+1. Add `entities`, abstract repo method in `domain/`.
+2. Add DTO + mapper + repo impl in `data/`.
+3. Add bloc + screen in `presentation/<feature>/`.
+4. Wire into `di/service_locator.dart`.
+5. Add a bloc_test for the happy path and one error case.
+6. Add a widget test for empty / loading / loaded.
+
+### Hot reload won't reload
+
+Some edits require restart: changing `main()`, adding a `const`
+constructor where there wasn't one, modifying enum values. Hit `R`
+in the terminal.
